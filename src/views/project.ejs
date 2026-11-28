@@ -22,6 +22,17 @@
             </a>
         </p>
 
+        <p><strong>Categories:</strong></p>
+        <% if (categories && categories.length > 0) { %>
+            <ul>
+                <% categories.forEach(category => { %>
+                    <li><%= category.name %></li>    
+                <% }) %>
+            </ul>
+        <% } else { %> 
+            <p>No categories assigned yet.</p>
+        <% } %>
+
         <br>
         <a href="/projects">← Back to Upcoming Projects</a>
         <p><a href="/edit-project/<%= project.project_id %>">Edit Project</a></p>

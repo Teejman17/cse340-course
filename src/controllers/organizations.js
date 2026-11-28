@@ -27,7 +27,16 @@ const showOrganizationPage = async (req, res) => {
     const title = 'Our Partner Organizations';
 
     res.render('organizations', { title, organizations });
+
 };
+
+const showOrganizationDetails = async (req, res) => {
+    const organizationId = req.params.id;
+    const organizationDetails = await getOrganizationDetails(organizationId);
+    const title = organizationDetails.name;
+
+    res.render('organization-details', { title, organizationDetails });
+}
 
 const showNewOrganizationForm = async (req, res) => {
     const title = 'Add New Organization';
@@ -80,4 +89,4 @@ const processEditOrganizationForm = async (req, res) => {
     res.redirect(`/organization/${organizationId}`);
 };
 
-export { showOrganizationPage, showNewOrganizationForm, processNewOrganizationForm, organizationValidation, showEditOrganizationForm, processEditOrganizationForm };
+export { showOrganizationPage, showNewOrganizationForm, processNewOrganizationForm, organizationValidation, showEditOrganizationForm, processEditOrganizationForm, showOrganizationDetails };
