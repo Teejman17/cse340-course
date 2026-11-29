@@ -1,6 +1,17 @@
 import db from './db.js';
 import bcrypt from 'bcrypt';
 
+const getAllUsers = async () => {
+    const query = `
+        SELECT u.user_id, u.name, u.email, r.role_name
+        FROM users u
+        JOIN roles r ON u.role_id = r.role_id
+        ORDER BY u.user_id ASC
+    `;
+    const result = await db.query(query);
+    return result.rows;
+};
+
 const newUser = async (name, email, passwordHash) => {
     const default_role = 'user';
     const query = `
@@ -62,4 +73,4 @@ const authenticateUser = async (email, password) => {
     return userWithoutPassword;
 };
 
-export { newUser, authenticateUser };
+export { newUser, authenticateUser, getAllUsers };

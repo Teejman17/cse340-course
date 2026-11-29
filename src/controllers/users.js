@@ -1,5 +1,5 @@
 import bcrypt from 'bcrypt';
-import { newUser, authenticateUser } from '../models/user.js';
+import { newUser, authenticateUser, getAllUsers } from '../models/user.js';
 
 const showUserRegistrationForm = (req, res) => {
     res.render('register', { title: 'Register' });
@@ -77,10 +77,21 @@ const requireRole = (role) => {
     return (req, res, next) => {
         if (!req.session.user || req.session.user.role_name !== role) {
             req.flash('error', 'You do not have permission to access this page.');
-            return res.redirect('/login');
+            return res.redirect('/dashboard');
         }
         next();
     };
 };
 
-export { showUserRegistrationForm, processUserRegistrationForm, showLoginForm, processLoginForm, processLogout, requireLogin, showDashboard, requireRole };
+const showUserPage = async (req, res) => {
+    try {
+        const users = await getAllUsers();
+        res.render('users', { title: 'Users', users });
+    } catch (error) {
+        console.error('Error fetching users:', error);
+        req.flash('error', 'An error has occurred while loading users.');
+        res.redirect('/dashboard');
+    }
+};
+
+export { showUserRegistrationForm, processUserRegistrationForm, showLoginForm, processLoginForm, processLogout, requireLogin, showDashboard, requireRole, showUserPage };
