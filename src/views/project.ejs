@@ -33,6 +33,15 @@
             <p>No categories assigned yet.</p>
         <% } %>
 
+        <% if (user) { %>
+            <% if (isVolunteer) { %>
+                <p>You are currently volunteering for this project.</p>
+                <p><a href="/deleteVolunteer/<%= project.project_id %>">Unvolunteer from this project.</a></p>
+            <% } else { %>
+                <p><a href="/addVolunteer/<%= project.project_id %>">Volunteer for this project.</a></p>
+            <% } %>
+        <% } %>
+
         <br>
         <a href="/projects">← Back to Upcoming Projects</a>
         <% if (user && user.role_name==='admin' ) { %>
